@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HydroHabit - Water Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4 font-sans">
+  <div class="bg-slate-800 p-6 rounded-2xl shadow-xl w-full max-w-sm text-center border border-slate-700">
+    <h1 class="text-xl font-bold text-cyan-400 mb-1">HydroHabit</h1>
+    <p class="text-xs text-slate-400 mb-6">Daily Water Intake Goal: 2,000 ml</p>
+    
+    <!-- Water Glass Visual -->
+    <div class="w-32 h-32 mx-auto rounded-full bg-slate-700 flex flex-col items-center justify-center border-4 border-cyan-500 mb-6">
+      <span id="intake" class="text-3xl font-extrabold text-cyan-300">0</span>
+      <span class="text-xs text-slate-400">/ 2000 ml</span>
+    </div>
+
+    <!-- Quick Buttons -->
+    <div class="grid grid-cols-2 gap-3 mb-6">
+      <button onclick="addWater(250)" class="bg-cyan-600 hover:bg-cyan-500 py-3 rounded-xl font-bold text-sm transition">+250 ml (Glass)</button>
+      <button onclick="addWater(500)" class="bg-cyan-600 hover:bg-cyan-500 py-3 rounded-xl font-bold text-sm transition">+500 ml (Bottle)</button>
+    </div>
+
+    <!-- Reset Button -->
+    <button onclick="resetWater()" class="text-xs text-slate-400 hover:text-slate-200 underline">Reset Today's Progress</button>
+  </div>
+
+  <script>
+    let current = parseInt(localStorage.getItem('water_intake')) || 0;
+    const intakeEl = document.getElementById('intake');
+    intakeEl.innerText = current;
+
+    function addWater(amount) {
+      current += amount;
+      localStorage.setItem('water_intake', current);
+      intakeEl.innerText = current;
+    }
+
+    function resetWater() {
+      current = 0;
+      localStorage.setItem('water_intake', 0);
+      intakeEl.innerText = 0;
+    }
+  </script>
+</body>
+</html>
